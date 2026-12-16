@@ -29,9 +29,10 @@ the Auvra window.
   it does nothing in a session that runs somewhere else, such as claude.ai in
   a browser or a cloud session.
 
-The commands in the skill are the ones Auvra's MCP server runs, which we
-tested with Auvra 1.0 on macOS 27. The skill is new; tell us if Claude gets
-something wrong with it.
+Tested with Claude Code 2.1 on macOS 27 and Auvra 1.0: listing the setup,
+muting a source, setting a volume and reading the meters. Switching scenes,
+turning devices on and off and recording use the same tool, but we have not
+run those through the skill yet, so tell us if Claude gets one wrong.
 
 ## Install
 

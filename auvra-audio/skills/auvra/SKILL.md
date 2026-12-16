@@ -31,6 +31,8 @@ It prints JSON. The parts you need:
 - `setup.recording` says how recordings are written. Its `folderPath` is
   where they go; when it is missing they go to the Auvra folder inside Music.
 - `isDriverInstalled` and `microphoneAccess` tell you whether Auvra is ready.
+  `hasCapturedAudio` is true once an app or system sound source has delivered
+  sound, which shows that macOS lets Auvra capture what apps play.
 
 Find what the person named by its `name`, whatever the case, and take its
 `id`. If two things share the name, ask which one they mean.
@@ -63,8 +65,13 @@ auvra mute DEVICE_ID SOURCE_ID off
 - Never run `auvra apply`. It replaces the whole setup with what it is given.
 
 Make the change the person asked for and nothing else. A command that worked
-prints nothing. Run `auvra status` again, check the change is there, and tell
-the person what changed in a sentence; do not repeat the whole status.
+prints nothing. Run `auvra status` again, find the device or source by the id
+you used, not by its name or its place in the list, check the change is there,
+and tell the person what changed in a sentence; do not repeat the whole status.
+
+Run the commands as plainly as they are written here. Claude Code checks a
+command against what the person allowed before it runs, and may turn down one
+that has a loop or a shell variable in it.
 
 ## Checking sound
 
@@ -75,8 +82,13 @@ auvra levels
 It prints the peak of every channel since the tool was last asked, as a
 number where 1 is full scale and 0 is silence: `outputs` holds the finished
 mix of each device by device id, and `sources` holds each source by device id
-and then source id. One reading can miss sound, so run it four or five times
-about a quarter of a second apart and keep the highest number of each channel.
+and then source id. One reading can miss sound, so read five times a quarter
+of a second apart, with this one command as it is written, and keep the
+highest number of each channel:
+
+```sh
+auvra levels; sleep 0.25; auvra levels; sleep 0.25; auvra levels; sleep 0.25; auvra levels; sleep 0.25; auvra levels
+```
 
 To turn a peak into dBFS take 20 times its base 10 logarithm: 1 is 0 dBFS,
 0.5 is about -6, 0.1 is -20. Above -1 dBFS is close to clipping; around -18
