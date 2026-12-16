@@ -1,6 +1,6 @@
 {
   "name": "auvra-audio",
-  "displayName": "Auvra",
+  "displayName": "Auvra Audio",
   "version": "1.0.0",
   "description": "Control Auvra, the virtual audio device app for macOS, from Claude Code: switch scenes, mute sources, set volumes, check levels and, when you ask for it, start and stop recordings.",
   "author": {
