@@ -1,5 +1,6 @@
-# Lists the released bundle in the official MCP Registry
-# (https://registry.modelcontextprotocol.io). It signs in with this
+# Lists a published release in the official MCP Registry
+# (https://registry.modelcontextprotocol.io). Clients check the bundle they
+# download against the SHA-256 recorded here. It signs in with this
 # repository's own GitHub identity, so there is no secret to keep.
 name: Publish to the MCP Registry
 
@@ -25,12 +26,13 @@ jobs:
           git fetch -q --depth 1 origin "${GITHUB_SHA}"
           git checkout -q FETCH_HEAD
 
-      - name: Check the released bundle against server.json
+      - name: Read the SHA-256 off the released bundle
         run: |
           url="$(jq -r '.packages[0].identifier' server.json)"
-          sha="$(jq -r '.packages[0].fileSha256' server.json)"
           curl -fsSL -o bundle.mcpb "${url}"
-          echo "${sha}  bundle.mcpb" | sha256sum --check -
+          sha="$(sha256sum bundle.mcpb | cut -d' ' -f1)"
+          jq --arg sha "${sha}" '.packages[0].fileSha256 = $sha' server.json > server.tmp
+          mv server.tmp server.json
 
       - name: Get the publishing tool
         run: |

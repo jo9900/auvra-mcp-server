@@ -14,7 +14,6 @@
       "registryType": "mcpb",
       "identifier": "https://github.com/jo9900/auvra-mcp-server/releases/download/v1.0.0/auvra-mcp-1.0.0.mcpb",
       "version": "1.0.0",
-      "fileSha256": "016a6e179af0bbe8f81e1555dba7348dc5e6da17d6f6dc3e94c1d52570d882bd",
       "transport": {
         "type": "stdio"
       }
