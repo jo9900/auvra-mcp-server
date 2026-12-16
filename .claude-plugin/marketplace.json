@@ -10,6 +10,11 @@
       "name": "auvra",
       "source": "./",
       "description": "Control Auvra, the virtual audio device app for macOS, from Claude."
+    },
+    {
+      "name": "auvra-audio",
+      "source": "./auvra-audio",
+      "description": "Control Auvra from Claude Code through Auvra's own command line tool. A skill only, with no server."
     }
   ]
 }

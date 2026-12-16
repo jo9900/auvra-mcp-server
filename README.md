@@ -45,6 +45,9 @@ claude plugin install auvra@jetstream-labs
 
 The plugin adds the tools and a skill that tells Claude how to use them.
 
+There is also a plugin without a server, [auvra-audio](auvra-audio/): a skill
+that has Claude run Auvra's command line tool directly.
+
 ### Claude Desktop
 
 Download [auvra-mcp-1.0.0.mcpb](https://auvra.jetstreamlabs.app/download/auvra-mcp-1.0.0.mcpb).
