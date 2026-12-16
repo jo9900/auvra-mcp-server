@@ -1,0 +1,44 @@
+# Lists the released bundle in the official MCP Registry
+# (https://registry.modelcontextprotocol.io). It signs in with this
+# repository's own GitHub identity, so there is no secret to keep.
+name: Publish to the MCP Registry
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Fetch this commit
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+
+      - name: Check the released bundle against server.json
+        run: |
+          url="$(jq -r '.packages[0].identifier' server.json)"
+          sha="$(jq -r '.packages[0].fileSha256' server.json)"
+          curl -fsSL -o bundle.mcpb "${url}"
+          echo "${sha}  bundle.mcpb" | sha256sum --check -
+
+      - name: Get the publishing tool
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" \
+            | tar xz mcp-publisher
+
+      - name: Sign in as this repository
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish

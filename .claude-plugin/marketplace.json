@@ -1,0 +1,15 @@
+{
+  "name": "jetstream-labs",
+  "description": "Plugins from Jetstream Labs, the makers of Auvra.",
+  "owner": {
+    "name": "Jetstream Labs",
+    "email": "support@jetstreamlabs.app"
+  },
+  "plugins": [
+    {
+      "name": "auvra",
+      "source": "./",
+      "description": "Control Auvra, the virtual audio device app for macOS, from Claude."
+    }
+  ]
+}

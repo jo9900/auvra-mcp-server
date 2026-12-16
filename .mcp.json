@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "auvra": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "AUVRA_MCP_ALLOW_RECORDING": "${user_config.allow_recording}"
+      }
+    }
+  }
+}

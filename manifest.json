@@ -1,0 +1,97 @@
+{
+  "manifest_version": "0.3",
+  "name": "auvra-mcp",
+  "display_name": "Auvra",
+  "version": "1.0.0",
+  "description": "Control Auvra, the virtual audio device app for macOS: switch scenes, mute and set volumes, check levels.",
+  "long_description": "Lets Claude control [Auvra](https://auvra.jetstreamlabs.app) on this Mac: list your virtual audio devices, sources and scenes, switch scenes, turn devices on and off, mute sources and set their volume, and read the level meters. Starting and stopping recordings is off until you turn it on below.\n\nEverything stays on this Mac. The extension only runs the `auvra` command line tool that the Auvra installer puts in `/usr/local/bin`, and opens no network connection. Auvra has to be installed and opened once.",
+  "author": {
+    "name": "Jetstream Labs",
+    "email": "support@jetstreamlabs.app",
+    "url": "https://jetstreamlabs.app"
+  },
+  "homepage": "https://auvra.jetstreamlabs.app/",
+  "documentation": "https://auvra.jetstreamlabs.app/mcp/",
+  "support": "mailto:support@jetstreamlabs.app",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "AUVRA_MCP_ALLOW_RECORDING": "${user_config.allow_recording}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "get_status",
+      "description": "List devices, sources, scenes and what is recording"
+    },
+    {
+      "name": "get_levels",
+      "description": "Measure the peak level of every device and source"
+    },
+    {
+      "name": "switch_scene",
+      "description": "Apply a saved scene"
+    },
+    {
+      "name": "set_device_enabled",
+      "description": "Turn a virtual device on or off"
+    },
+    {
+      "name": "set_source_volume",
+      "description": "Set the volume of a source in decibels"
+    },
+    {
+      "name": "set_source_muted",
+      "description": "Mute or unmute a source"
+    },
+    {
+      "name": "start_recording",
+      "description": "Start recording a device (only when allowed in the settings)"
+    },
+    {
+      "name": "stop_recording",
+      "description": "Stop recording a device (only when allowed in the settings)"
+    }
+  ],
+  "user_config": {
+    "allow_recording": {
+      "type": "boolean",
+      "title": "Let Claude start and stop recordings",
+      "description": "Recordings capture what your microphones pick up and what your apps play, and are saved on this Mac. Leave this off unless you want Claude to control recording.",
+      "default": false,
+      "required": false
+    }
+  },
+  "keywords": [
+    "audio",
+    "macos",
+    "virtual audio device",
+    "recording",
+    "streaming",
+    "podcast"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jo9900/auvra-mcp-server"
+  },
+  "privacy_policies": [
+    "https://auvra.jetstreamlabs.app/privacy/"
+  ]
+}

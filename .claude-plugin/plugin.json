@@ -1,0 +1,38 @@
+{
+  "name": "auvra",
+  "displayName": "Auvra",
+  "version": "1.0.0",
+  "description": "Control Auvra, the virtual audio device app for macOS: switch scenes, mute sources, set volumes, check levels and, if you allow it, start and stop recordings.",
+  "author": {
+    "name": "Jetstream Labs",
+    "email": "support@jetstreamlabs.app",
+    "url": "https://jetstreamlabs.app"
+  },
+  "homepage": "https://auvra.jetstreamlabs.app/",
+  "repository": "https://github.com/jo9900/auvra-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "audio",
+    "macos",
+    "virtual-audio-device",
+    "audio-routing",
+    "streaming",
+    "podcast",
+    "recording"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://auvra.jetstreamlabs.app/mcp/",
+  "supportUrl": "https://auvra.jetstreamlabs.app/mcp/",
+  "privacyPolicyUrl": "https://auvra.jetstreamlabs.app/privacy/",
+  "network": {
+    "hosts": []
+  },
+  "userConfig": {
+    "allow_recording": {
+      "type": "boolean",
+      "title": "Let Claude start and stop recordings",
+      "description": "Recordings capture what your microphones pick up and what your apps play, and are saved on this Mac. Leave this off unless you want Claude to control recording.",
+      "default": false
+    }
+  }
+}
