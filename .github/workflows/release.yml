@@ -1,17 +1,22 @@
-# Packs the Claude Desktop bundle when a version is tagged and drafts a release
-# with it. A person publishes the draft, and publishing it starts
-# publish-registry.yml. Nothing is downloaded to build it: the bundle is a zip
-# of files from this repository.
-name: Draft a release
+# Runs when a person publishes a release named after a version tag, such as
+# v1.0.0. It packs the Claude Desktop bundle from the tagged files, adds it to
+# the release, and lists that file in the official MCP Registry
+# (https://registry.modelcontextprotocol.io) with its SHA-256, which clients
+# check their download against.
+#
+# Nothing is downloaded to build the bundle: it is a zip of files from this
+# repository. Signing in to the registry uses this repository's own GitHub
+# identity, so there is no secret to keep.
+name: Release
 
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
 
 permissions: {}
 
 jobs:
-  draft:
+  bundle:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -39,11 +44,41 @@ jobs:
           (cd stage && zip -q -X -D -r "../auvra-mcp-${VERSION}.mcpb" .)
           sha256sum "auvra-mcp-${VERSION}.mcpb"
 
-      - name: Draft the release
+      - name: Add the bundle to the release
         env:
           GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${GITHUB_REF_NAME}" "auvra-mcp-${VERSION}.mcpb" --repo "${GITHUB_REPOSITORY}"
+
+  registry:
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Fetch the tagged commit
         run: |
-          gh release create "${GITHUB_REF_NAME}" "auvra-mcp-${VERSION}.mcpb" \
-            --repo "${GITHUB_REPOSITORY}" --verify-tag --draft \
-            --title "Auvra MCP ${VERSION}" \
-            --notes "MCP server and Claude plugin for [Auvra](https://auvra.jetstreamlabs.app), the virtual audio device app for macOS. Setup guide: https://auvra.jetstreamlabs.app/mcp/"
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+
+      - name: Read the SHA-256 off the released bundle
+        run: |
+          url="$(jq -r '.packages[0].identifier' server.json)"
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o bundle.mcpb "${url}"
+          sha="$(sha256sum bundle.mcpb | cut -d' ' -f1)"
+          jq --arg sha "${sha}" '.packages[0].fileSha256 = $sha' server.json > server.tmp
+          mv server.tmp server.json
+
+      - name: Get the publishing tool
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" \
+            | tar xz mcp-publisher
+
+      - name: Sign in as this repository
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish
