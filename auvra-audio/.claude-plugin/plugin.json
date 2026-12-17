@@ -1,8 +1,8 @@
 {
   "name": "auvra-audio",
   "displayName": "Auvra Audio",
-  "version": "1.0.0",
-  "description": "Control Auvra, the virtual audio device app for macOS, from Claude Code: switch scenes, mute sources, set volumes, check levels and, when you ask for it, start and stop recordings.",
+  "version": "1.0.1",
+  "description": "Control Auvra, the virtual audio device app for macOS, from Claude Code: switch scenes, mute sources, set volumes and check levels.",
   "author": {
     "name": "Jetstream Labs",
     "email": "support@jetstreamlabs.app",
@@ -17,8 +17,7 @@
     "virtual-audio-device",
     "audio-routing",
     "streaming",
-    "podcast",
-    "recording"
+    "podcast"
   ],
   "documentationUrl": "https://auvra.jetstreamlabs.app/mcp/",
   "supportUrl": "https://auvra.jetstreamlabs.app/mcp/",
