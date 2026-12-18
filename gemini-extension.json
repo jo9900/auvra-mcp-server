@@ -1,0 +1,12 @@
+{
+  "name": "auvra",
+  "version": "1.0.0",
+  "description": "Control Auvra, the virtual audio device app for macOS: switch scenes, mute sources, set volumes and check levels.",
+  "mcpServers": {
+    "auvra": {
+      "command": "node",
+      "args": ["${extensionPath}${/}server${/}index.mjs"],
+      "cwd": "${extensionPath}"
+    }
+  }
+}

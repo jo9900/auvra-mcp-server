@@ -30,9 +30,9 @@ the Auvra window.
   talks to.
 - Node.js 20 or later. Claude Desktop brings its own.
 
-Tested with Claude Code 2.1 on macOS 27 and Auvra 1.0. Claude Desktop, Codex,
-Cursor and other MCP clients start the same server; we have not run every one
-of them ourselves yet, so tell us if yours has trouble.
+Tested with Claude Code 2.1 on macOS 27 and Auvra 1.0. Claude Desktop, Gemini
+CLI, Codex, Cursor and other MCP clients start the same server; we have not
+run every one of them ourselves yet, so tell us if yours has trouble.
 
 ## Install
 
@@ -47,6 +47,15 @@ The plugin adds the tools and a skill that tells Claude how to use them.
 
 There is also a plugin without a server, [auvra-audio](auvra-audio/): a skill
 that has Claude run Auvra's command line tool directly.
+
+### Gemini CLI
+
+```sh
+gemini extensions install https://github.com/jo9900/auvra-mcp-server
+```
+
+The extension adds the tools and the same skill. The recording tools are not
+offered in Gemini CLI.
 
 ### Claude Desktop
 
@@ -94,6 +103,7 @@ offered unless you ask for them:
 
 - Claude Code and Claude Desktop: turn on "Let Claude start and stop
   recordings" in the settings of the plugin or extension.
+- Gemini CLI: not available.
 - Other clients: add `--allow-recording` to the arguments.
 
 Recordings are made by Auvra and saved in the folder set in Auvra's settings,
